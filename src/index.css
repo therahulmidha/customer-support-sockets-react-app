@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+input, label, select {
+    margin: 20px;
+    width: 30%;
+}
+
+@utility btn-primary {
+    @apply m-4 w-30 bg-sky-500 text-white font-bold hover:bg-sky-600 rounded-lg transition-colors hover:cursor-pointer;
+}

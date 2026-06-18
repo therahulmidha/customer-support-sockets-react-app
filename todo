@@ -1,0 +1,59 @@
+benchmark.js:
+Login api compares hashed password using pbkdf2, under heavy load other APIs face latency 
+>> Rate limit??
+--
+login -> context set -> ChatWindow get context -> auth on connection, set userId and type (not required in future messages)
+how does redis pub sub works
+
+Redis pub sub for centralized memory of execs and customers
+what if redis crashes? store to db as undeliverd, send customer message about connection error and send mail when the system comes back online. 
+
+implement observability, traceability, metrics (opentelemetry.md file, Prometheus for ELU (Event Loop Utilization))
+
+what to do when different replicas, random metrics making no sense. >> Can sticky sessions solve this>
+artillery test
+
+Exponential backoff to avoid DDoS
+offline -> message gone? persist to db also
+Handling reconnection 
+Thundering herd “ Disconnection crash -> Ddos
+sequence
+slow client backbpressure
+THEN:
+
+---
+Advanced Features (Important for Interview)
+Scaling-Oriented Features
+Redis adapter for Socket.IO
+Horizontal scaling support
+Stateless Node.js servers
+Load balancing concept
+Presence management
+Message queue simulation
+Rate limiting
+Caching
+Observability logs
+
+MORE EXTRA FEATURES UNIMPLEMENTED
+<!-- User login (simple JWT auth) - context -->
+
+Dashboard features:
+exec: 
+    Mark Online/offline presence -> online -> new customer assigned, offline stop
+    mark chat close and pick the next customer for chat
+    <!-- Mark customer unavailable -> retry later -->
+
+common: 
+    chat initiate
+    <!-- Typing indicators -->
+    Reconnection handling
+    Notifications for new messages
+
+BE:
+auth-service: accept metadata for signup
+
+chat-service:
+One-to-one live chat using Socket.IO
+customer queue
+Reconnection handling
+Chat persistence in DB
